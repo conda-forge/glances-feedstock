@@ -1,5 +1,4 @@
 {% set version = "5.0.0" %}
-{% set python_min = "3.10" %}
 
 package:
   name: glances-suite
@@ -24,14 +23,12 @@ outputs:
       host:
         - python {{ python_min }}
         - pip
-        - setuptools
+        - setuptools >=68
       run:
         - python >={{ python_min }}
         - psutil >=5.6.7
-        - defusedxml
-        - packaging
-        - jinja2
-        - pyinstrument >=5.1.2
+        - requests >=2.32.4
+        - jinja2 >=3.1.6
         - shtab
     test:
       requires:
@@ -50,8 +47,9 @@ outputs:
       run:
         - {{ pin_subpackage('glances', exact=True) }}
         - fastapi >=0.82.0
-        - python-jose >=3.3.0
-        - requests
+        - msgpack-python >=1.2.3
+        - pyjwt >=2.10.0
+        - starlette >=0.49.1
         - uvicorn
     test:
       requires:
@@ -59,7 +57,7 @@ outputs:
       imports:
         - glances
       commands:
-        - python -c "import fastapi; import jose; import uvicorn"
+        - python -c "import fastapi; import jwt; import msgpack; import starlette; import uvicorn"
 
   - name: glances-gpu
     build:
