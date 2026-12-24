@@ -1,4 +1,4 @@
-{% set version = "5.0.0" %}
+{% set version = "5.0.1" %}
 
 package:
   name: glances-suite
@@ -7,7 +7,7 @@ package:
 source:
   fn: glances-{{ version }}.tar.gz
   url: https://files.pythonhosted.org/packages/source/g/glances/glances-{{ version }}.tar.gz
-  sha256: e41a885a89c133c7be389fb8e1e8d8eb9b2e62bae37aaec8f32b398d8a411483
+  sha256: c6eeb2efc41a4dc3de06ab7c684c6740b2069c3dcb8ddd3216055545c1b669b1
 
 build:
   number: 0
